@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(222.2 84% 4.9%);
+  --color-primary: hsl(221.2 83.2% 53.3%);
+  --color-primary-foreground: hsl(210 40% 98%);
+  --color-secondary: hsl(210 40% 96.1%);
+  --color-secondary-foreground: hsl(222.2 47.4% 11.2%);
+  --color-muted: hsl(210 40% 96.1%);
+  --color-muted-foreground: hsl(215.4 16.3% 46.9%);
+  --color-accent: hsl(210 40% 96.1%);
+  --color-accent-foreground: hsl(222.2 47.4% 11.2%);
+  --color-destructive: hsl(0 84.2% 60.2%);
+  --color-destructive-foreground: hsl(210 40% 98%);
+  --color-border: hsl(214.3 31.8% 91.4%);
+  --color-input: hsl(214.3 31.8% 91.4%);
+  --color-ring: hsl(221.2 83.2% 53.3%);
+  --radius: 0.5rem;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* 文字詰めツール用のスタイル */
+.kerning-char,
+.kerning-group {
+  display: inline;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.kerning-char-focused {
+  outline: 2px solid #667eea !important;
+  outline-offset: 2px;
+  background-color: rgba(102, 126, 234, 0.08) !important;
+}
+
+.kerning-group {
+  outline: 2px solid rgba(102, 126, 234, 0.4);
+  outline-offset: 2px;
+  background-color: rgba(102, 126, 234, 0.08);
+}
+
+.kerning-char[data-kerning]:not([data-kerning="0"])::before,
+.kerning-group[data-kerning]:not([data-kerning="0"])::before {
+  content: attr(data-kerning) "em";
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-family: "SF Mono", Monaco, "Courier New", monospace;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 10000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0 !important;
+}
+
+.kerning-char:hover::before,
+.kerning-group:hover::before,
+.kerning-char-focused::before {
+  opacity: 1;
+}
+
+/* line-height調整用 */
+.line-height-group {
+  display: inline-block;
+  outline: 2px solid rgba(234, 102, 126, 0.4);
+  outline-offset: 2px;
+  background-color: rgba(234, 102, 126, 0.08);
+}
+
+.line-height-group[data-line-height]::before {
+  content: "LH: " attr(data-line-height);
+  background: linear-gradient(135deg, #ea6778 0%, #ba4a76 100%);
+}
